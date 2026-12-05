@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Many IPTV providers only offer plain http:// addresses, and the user types the address, so
+  cleartext has to be allowed. The add-playlist screen warns when an address is not encrypted.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

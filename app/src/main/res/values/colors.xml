@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same value as the `bg` token in replica/design/tokens.json. Only used for the window
+         background, so there is no white flash before Compose draws its first frame. -->
+    <color name="window_bg">#0C0810</color>
+    <color name="ic_launcher_background">#0C0810</color>
+</resources>

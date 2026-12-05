@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KrakenTV</string>
+
+    <!-- Add a playlist (S03) -->
+    <string name="add_title">Add a playlist</string>
+    <string name="add_intro">Paste the address of an M3U playlist from your provider. This app does not include any channels.</string>
+    <string name="add_name_label">Name</string>
+    <string name="add_name_default">My playlist</string>
+    <string name="add_url_label">Playlist address</string>
+    <string name="add_button">Add playlist</string>
+    <string name="add_cancel">Cancel</string>
+    <string name="add_insecure">This address is not encrypted (http). Use it only on a network you trust.</string>
+    <string name="add_err_empty">Enter the playlist address.</string>
+    <string name="add_err_not_http">The address must start with http:// or https://</string>
+    <string name="add_err_incomplete">That address looks incomplete. Check it and try again.</string>
+    <string name="add_phase_download">Downloading the playlist… %1$s</string>
+    <string name="add_phase_import">Importing channels… %1$s</string>
+    <string name="add_phase_start">Connecting…</string>
+
+    <string name="add_mode_m3u">M3U address</string>
+    <string name="add_mode_xtream">Xtream login</string>
+    <string name="add_intro_xtream">Enter the server, user name and password your provider gave you. They are stored encrypted on this device only.</string>
+    <string name="add_server_label">Server address</string>
+    <string name="add_user_label">User name</string>
+    <string name="add_pass_label">Password</string>
+    <string name="add_button_xtream">Sign in and import</string>
+    <string name="add_err_server_missing">Enter the server address.</string>
+    <string name="add_err_server_bad">That server address looks wrong. Example: http://example.com:8080</string>
+    <string name="add_err_user">Enter your user name.</string>
+    <string name="add_err_pass">Enter your password.</string>
+    <!-- Import errors -->
+    <string name="err_network">Could not reach the server. Check your connection and the address.</string>
+    <string name="err_http">The server answered with error %1$d. Some providers block unknown apps or mobile data. Try Wi-Fi, or ask your provider.</string>
+    <string name="err_auth">The server rejected the login. Check the server address, user name and password.</string>
+    <string name="err_empty_playlist">The playlist was read, but it has no live channels.</string>
+    <string name="err_too_big">This playlist is larger than 300 MB, which this version cannot import.</string>
+    <string name="err_storage">The playlist could not be saved on this device. Free up some space and try again.</string>
+    <string name="err_invalid_url">That address cannot be used. Check it and try again.</string>
+    <string name="err_unknown">Something went wrong while importing the playlist.</string>
+
+    <!-- Channel list (S06) -->
+    <string name="channels_title">Live TV</string>
+    <string name="channels_all">All</string>
+    <string name="channels_add">Add another playlist</string>
+    <string name="channels_empty">There are no channels here.</string>
+    <string name="channels_error">The channel list could not be loaded.</string>
+    <string name="channels_retry">Try again</string>
+    <string name="channels_note_dismiss">Dismiss</string>
+    <plurals name="channels_skipped_note">
+        <item quantity="one">%1$d movie or series entry was skipped. This version only shows live TV.</item>
+        <item quantity="other">%1$d movie and series entries were skipped. This version only shows live TV.</item>
+    </plurals>
+    <string name="channels_search">Search channels</string>
+    <string name="channels_search_clear">Clear search</string>
+    <string name="channels_favorites">Favorites</string>
+    <string name="channels_no_favorites">No favorites yet. Tap the star on a channel to add it here.</string>
+    <string name="channels_no_results">No channel matches your search.</string>
+    <string name="fav_add">Add %1$s to favorites</string>
+    <string name="fav_remove">Remove %1$s from favorites</string>
+    <string name="channel_play">Play %1$s</string>
+
+    <!-- Player (S12) -->
+    <string name="player_back">Back</string>
+    <string name="player_retry">Try again</string>
+    <string name="player_error">This stream cannot be played right now.</string>
+    <string name="player_error_http">The server refused the stream (error %1$d).</string>
+</resources>

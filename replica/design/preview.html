@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system preview</title>
+<style>
+/* tokens.css, inlined so this page works on its own. Regenerate with generate.py. */
+:root {
+  --color-bg: #0c0810; --color-surface: #150f1b; --color-surface-raised: #201729;
+  --color-border: #3a2a45; --color-border-input: #8a7a94; --color-text: #f6f0f8;
+  --color-text-muted: #b3a6bb; --color-accent: #d553bb; --color-on-accent: #16041a;
+  --color-danger: #ff5470; --color-success: #05ef21; --color-warning: #f5b942; --color-focus: #ffffff; --color-accent-2: #05ef21;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-pill: 999px;
+  --shadow-pop: 0 12px 32px rgba(0,0,0,.55);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text);
+  font: 400 16px/24px Inter, Roboto, system-ui, sans-serif; padding: 24px 16px 64px; }
+main { max-width: 960px; margin: 0 auto; }
+h1 { font: 700 28px/34px inherit; margin: 0 0 4px; }
+h2 { font: 600 20px/28px inherit; margin: 40px 0 12px; }
+p.lead, .muted { color: var(--color-text-muted); }
+.small { font-size: 14px; line-height: 20px; }
+.grid { display: grid; gap: 12px; }
+.swatches { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.sw { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.sw .chip { height: 56px; border-bottom: 1px solid var(--color-border); }
+.sw div.t { padding: 8px 10px; font-size: 13px; line-height: 18px; }
+.sw b { display: block; font-weight: 600; }
+.panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button { font: 600 16px/24px inherit; height: 48px; padding: 0 20px; border: 0; border-radius: var(--radius-md); cursor: pointer; }
+.primary { background: var(--color-accent); color: var(--color-on-accent); }
+.secondary { background: var(--color-surface-raised); color: var(--color-text); }
+.ghost { background: transparent; color: var(--color-accent); }
+.danger { background: var(--color-danger); color: var(--color-on-accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.is-focus, button:focus-visible, .focusable:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; transform: scale(1.05); }
+input { height: 56px; width: 100%; background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border-input); border-radius: var(--radius-md); padding: 0 16px; font: 400 16px/24px inherit; }
+input:focus { border: 2px solid var(--color-accent); outline: none; }
+label { display: block; font-size: 14px; margin-bottom: 6px; color: var(--color-text-muted); }
+.err input { border-color: var(--color-danger); }
+.err .msg { color: var(--color-danger); font-size: 14px; margin-top: 6px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.cat { height: 40px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--color-surface-raised); color: var(--color-text); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.cat.sel { background: var(--color-accent); color: var(--color-on-accent); font-weight: 600; }
+.ch { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 12px; background: var(--color-surface); border-radius: var(--radius-md); position: relative; }
+.ch + .ch { margin-top: 6px; }
+.ch.now::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 2px; background: var(--color-accent-2); }
+.ch.focused { background: var(--color-surface-raised); outline: 3px solid var(--color-focus); outline-offset: 2px; transform: scale(1.02); }
+.logo { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--color-surface-raised); display: grid; place-items: center; font-weight: 700; color: var(--color-text-muted); flex: none; }
+.ch .num { color: var(--color-text-muted); width: 28px; font-size: 14px; }
+.ch .name { font-weight: 600; }
+.ch .prog { color: var(--color-text-muted); font-size: 14px; line-height: 20px; }
+.bar { height: 3px; background: var(--color-border); border-radius: 2px; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--color-accent-2); border-radius: 2px; }
+.ch .txt { flex: 1; min-width: 0; }
+.badge { font-size: 12px; line-height: 16px; font-weight: 500; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-surface-raised); }
+.badge.live { color: var(--color-danger); }
+.posters { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.poster .img { aspect-ratio: 2 / 3; background: linear-gradient(160deg, var(--color-border), var(--color-surface-raised)); border-radius: var(--radius-md); }
+.poster.focused .img { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.poster .t { font-size: 14px; line-height: 20px; font-weight: 600; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.poster .y { font-size: 12px; line-height: 16px; color: var(--color-text-muted); }
+.type-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+.type-row code { color: var(--color-text-muted); font-size: 12px; width: 190px; flex: none; }
+.epg { overflow-x: auto; }
+.epg .line { display: grid; grid-template-columns: 120px repeat(4, 90px); gap: 2px; margin-bottom: 2px; }
+.epg .c { background: var(--color-surface-raised); border-radius: var(--radius-sm); padding: 6px 8px; font-size: 13px; line-height: 18px; min-height: 56px; }
+.epg .c.ch1 { background: var(--color-surface); font-weight: 600; display: flex; align-items: center; }
+.epg .c.nowc { border-top: 2px solid var(--color-accent-2); }
+.epg .c.past { opacity: .6; }
+.epg .time { color: var(--color-text-muted); font-size: 12px; }
+.player { position: relative; height: 200px; border-radius: var(--radius-lg); background: #d9dde3; overflow: hidden; }
+.player .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,.7)); }
+.player .top { position: absolute; left: 16px; top: 12px; right: 16px; display: flex; gap: 12px; align-items: center; }
+.player .center { position: absolute; inset: 0; display: grid; place-items: center; }
+.player .circle { width: 64px; height: 64px; border-radius: 50%; background: var(--color-text); color: var(--color-bg); display: grid; place-items: center; font-size: 24px; }
+.player .bottom { position: absolute; left: 16px; right: 16px; bottom: 12px; font-size: 14px; display: flex; gap: 16px; align-items: center; }
+.player .seek { flex: 1; height: 4px; background: rgba(255,255,255,.35); border-radius: 2px; }
+.player .seek i { display: block; width: 35%; height: 100%; background: var(--color-accent); border-radius: 2px; }
+.toast { display: inline-flex; gap: 10px; align-items: center; background: var(--color-surface-raised); border-radius: var(--radius-md); padding: 12px 16px; font-size: 14px; box-shadow: var(--shadow-pop); }
+.dialog { background: var(--color-surface-raised); border-radius: var(--radius-lg); padding: 20px; max-width: 360px; box-shadow: var(--shadow-pop); }
+.dialog h3 { font: 600 20px/28px inherit; margin: 0 0 6px; }
+.dialog .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.tvscale { font-size: 24px; line-height: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Design system preview</h1>
+  <p class="lead">Dark first, for a phone in the hand and a TV across the room, with the KrakenTV palette: orchid for actions, neon green for what is on now. This page shows the tokens, it is not the Android app.</p>
+
+  <h2>Colour roles</h2>
+  <div class="grid swatches">
+    <div class="sw"><div class="chip" style="background:#0c0810"></div><div class="t"><b>bg</b>#0c0810</div></div>
+    <div class="sw"><div class="chip" style="background:#150f1b"></div><div class="t"><b>surface</b>#150f1b</div></div>
+    <div class="sw"><div class="chip" style="background:#201729"></div><div class="t"><b>surface-raised</b>#201729</div></div>
+    <div class="sw"><div class="chip" style="background:#3a2a45"></div><div class="t"><b>border</b>#3a2a45</div></div>
+    <div class="sw"><div class="chip" style="background:#8a7a94"></div><div class="t"><b>border-input</b>#8a7a94</div></div>
+    <div class="sw"><div class="chip" style="background:#f6f0f8"></div><div class="t"><b>text</b>#f6f0f8</div></div>
+    <div class="sw"><div class="chip" style="background:#b3a6bb"></div><div class="t"><b>text-muted</b>#b3a6bb</div></div>
+    <div class="sw"><div class="chip" style="background:#d553bb"></div><div class="t"><b>accent</b>#d553bb</div></div>
+    <div class="sw"><div class="chip" style="background:#05ef21"></div><div class="t"><b>accent-2</b>#05ef21 (now)</div></div>
+    <div class="sw"><div class="chip" style="background:#16041a"></div><div class="t"><b>on-accent</b>#16041a</div></div>
+    <div class="sw"><div class="chip" style="background:#ff5470"></div><div class="t"><b>danger</b>#ff5470</div></div>
+    <div class="sw"><div class="chip" style="background:#05ef21"></div><div class="t"><b>success</b>#05ef21</div></div>
+    <div class="sw"><div class="chip" style="background:#f5b942"></div><div class="t"><b>warning</b>#f5b942</div></div>
+    <div class="sw"><div class="chip" style="background:#ffffff"></div><div class="t"><b>focus</b>#ffffff</div></div>
+  </div>
+  <p class="small muted">30 text and control pairs checked with contrast.py: 0 failing AA. The lowest text ratio is 4.76:1 (orchid on a raised surface); body text is 15:1 or more.</p>
+
+  <h2>Type</h2>
+  <div class="panel">
+    <div class="type-row"><code>display 40 / 44 · 700</code><span style="font:700 40px/44px inherit">Live TV</span></div>
+    <div class="type-row"><code>xl 28 / 34 · 700</code><span style="font:700 28px/34px inherit">Movies and series</span></div>
+    <div class="type-row"><code>lg 20 / 28 · 600</code><span style="font:600 20px/28px inherit">Channel categories</span></div>
+    <div class="type-row"><code>base 16 / 24 · 400</code><span>Add your own playlist to start watching.</span></div>
+    <div class="type-row"><code>sm 14 / 20 · 400</code><span class="small">Updated 2 hours ago</span></div>
+    <div class="type-row"><code>xs 12 / 16 · 500</code><span style="font:500 12px/16px inherit">LIVE · HD · Locked</span></div>
+    <div class="type-row"><code>TV base 24 / 32 · 400</code><span class="tvscale">On a TV the text is larger</span></div>
+  </div>
+
+  <h2>Buttons and the focus ring</h2>
+  <div class="panel row">
+    <button class="primary">Add source</button>
+    <button class="secondary">Cancel</button>
+    <button class="ghost">Learn more</button>
+    <button class="danger">Remove</button>
+    <button class="primary" disabled>Disabled</button>
+    <button class="primary is-focus">Focused (TV)</button>
+  </div>
+
+  <h2>Fields</h2>
+  <div class="panel grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+    <div><label for="f1">Playlist URL</label><input id="f1" placeholder="https://"></div>
+    <div class="err"><label for="f2">Server</label><input id="f2" value="http://example"><div class="msg">Could not sign in. Check the user name and password.</div></div>
+  </div>
+
+  <h2>Categories and channel rows</h2>
+  <div class="panel">
+    <div class="chips" style="margin-bottom:12px">
+      <span class="cat sel">All</span><span class="cat">News</span><span class="cat">Sports</span><span class="cat">Kids</span><span class="cat">🔒 Adults</span>
+    </div>
+    <div class="ch now"><div class="logo">N1</div><span class="num">12</span><div class="txt"><div class="name">News One <span class="badge live">LIVE</span></div><div class="prog">Evening Report</div><div class="bar"><i style="width:62%"></i></div></div><span aria-label="favorite" style="color:var(--color-warning)">★</span></div>
+    <div class="ch focused"><div class="logo">SP</div><span class="num">13</span><div class="txt"><div class="name">Sport Plus</div><div class="prog">Match Night</div><div class="bar"><i style="width:30%"></i></div></div></div>
+    <div class="ch"><div class="logo">KD</div><span class="num">14</span><div class="txt"><div class="name">Kids Corner</div><div class="prog" style="color:var(--color-text-muted)">No guide</div></div></div>
+  </div>
+
+  <h2>Poster cards</h2>
+  <div class="panel grid posters">
+    <div class="poster"><div class="img"></div><div class="t">The Long Road</div><div class="y">2024</div></div>
+    <div class="poster focused"><div class="img"></div><div class="t">Night Harbour</div><div class="y">2023</div></div>
+    <div class="poster"><div class="img"></div><div class="t">Paper Moon</div><div class="y">2022</div></div>
+    <div class="poster"><div class="img"></div><div class="t">Small Hours</div><div class="y">Series</div></div>
+    <div class="poster"><div class="img"></div><div class="t">A Very Long Title That Is Cut Off</div><div class="y">2021</div></div>
+  </div>
+
+  <h2>Guide grid</h2>
+  <div class="panel epg">
+    <div class="line"><div class="c ch1">News One</div><div class="c past"><div>Morning Show</div><div class="time">Replay · 07:00</div></div><div class="c nowc"><div>Evening Report</div><div class="time">Now · 18:00</div></div><div class="c"><div>Weather</div><div class="time">19:00</div></div><div class="c"><div>Panel</div><div class="time">19:30</div></div></div>
+    <div class="line"><div class="c ch1">Sport Plus</div><div class="c past"><div>Highlights</div><div class="time">Replay · 17:00</div></div><div class="c nowc"><div>Match Night</div><div class="time">Now · 18:00</div></div><div class="c"><div>Post-match</div><div class="time">20:00</div></div><div class="c"></div></div>
+  </div>
+
+  <h2>Player controls</h2>
+  <div class="player" role="img" aria-label="Player controls over a white video, worst case for contrast">
+    <div class="scrim"></div>
+    <div class="top"><span>←</span><b>News One</b><span style="color:var(--color-text-muted)">Evening Report</span></div>
+    <div class="center"><div class="circle">❚❚</div></div>
+    <div class="bottom"><span>18:42</span><div class="seek"><i></i></div><span>Audio</span><span>Subtitles</span><span>16:9</span></div>
+  </div>
+
+  <h2>Dialog and toast</h2>
+  <div class="panel row" style="align-items:flex-start">
+    <div class="dialog"><h3>Remove this source?</h3><p class="small muted" style="margin:0">Its channels, movies and favorites will be deleted from this device.</p><div class="actions"><button class="secondary is-focus">Keep it</button><button class="danger">Remove</button></div></div>
+    <div class="toast"><span style="color:var(--color-success)">✓</span> Playlist updated: 12,400 channels</div>
+  </div>
+</main>
+</body>
+</html>

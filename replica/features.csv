@@ -1,0 +1,36 @@
+feature,area,priority,original,clone,notes
+Add a source by M3U playlist URL,sources,must,yes,partial,"slice written, Android UI uncompiled; core parser tested (27 tests). No file import or auto-refresh yet"
+Add a source by Xtream Codes login (server user password),sources,must,yes,no,confirmed in all store listings
+Add a source from a local M3U file,sources,should,yes,no,unverified: common in IPTV players but not stated in the listings
+Smart IPTV list support,sources,could,yes,no,named in the Google Play listing; unclear what it means in practice
+Live TV channel list with categories,live tv,must,yes,partial,"slice written, uncompiled; paged list + category chips. No search, favorites or EPG yet"
+Channel logos and numbering,live tv,should,yes,partial,"logo (Coil, letter fallback) and tvg-chno number shown; uncompiled"
+Play a live stream in a full screen player,player,must,yes,partial,Media3 player with retry/back; uncompiled and never tested on a device or real stream
+Switch audio track and subtitles,player,should,yes,no,unverified: standard player feature not named in listings
+Choose an alternative player engine,player,could,yes,no,App Store release note 1.2.9 mentions alternative player selection
+Movies (VOD) browse and play,vod,must,yes,no,confirmed
+Series with seasons and episodes,vod,must,yes,no,confirmed
+Catch-up TV (replay past programs),catch-up,should,yes,no,confirmed; depends on what the provider supports
+TV guide (EPG) grid,epg,must,yes,no,confirmed
+Scheduled EPG updates,epg,should,yes,no,confirmed
+Favorite channels,favorites,must,yes,no,confirmed; movies and series favorites unverified
+Search across channels movies and series,search,must,yes,no,confirmed
+Parental controls (PIN lock),parental,should,yes,no,confirmed; exact rules (by category or by rating) unknown
+Multi-language interface,settings,should,yes,no,confirmed; App Store release note 1.2.3
+Interface optimised for TV remote and big screens,tv ui,must,yes,no,confirmed; needs D-pad focus handling
+Create an account and sign in,account,should,yes,no,both Apple and Microsoft listings say an account is required; a clone may start without one
+One account on up to 5 devices,account,could,yes,no,confirmed
+Up to 5 sub-users (profiles) per account,account,could,yes,no,confirmed
+Sources synced across devices through the account,account,could,yes,no,unverified: implied by the multi-device account
+Ads in the free app,monetization,could,yes,no,App Store release note 1.1.3 mentions an option to remove ads
+Option to remove ads (paid),monetization,could,yes,no,price not shown in any listing
+Community link (Discord),support,could,yes,no,linked from the App Store listing
+Android phone and tablet app,platform,must,yes,no,first target for the clone
+Android TV and Google TV app,platform,should,yes,no,confirmed platform
+Fire TV and FireStick app,platform,could,yes,no,confirmed platform; same Android build
+iPhone and iPad app,platform,could,yes,skip,separate codebase; out of scope for the first version
+Apple TV (tvOS) app,platform,could,yes,skip,separate codebase; out of scope for the first version
+Samsung Tizen and LG webOS apps,platform,could,yes,skip,separate web-based codebases; out of scope for the first version
+Windows desktop app,platform,could,yes,skip,separate codebase; out of scope for the first version
+Bundled channels or IPTV subscriptions,content,could,no,skip,the original provides none and neither should the clone
+The MaxPlayer name logo and store assets,brand,could,yes,skip,belongs to the original; replica-brand replaces it
